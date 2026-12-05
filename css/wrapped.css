@@ -28,7 +28,7 @@
 .w-rank .val small { font-family: var(--sans); font-size: 24px; }
 @keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
 
-.w-name { font-family: var(--display) !important; font-weight: 400; text-transform: uppercase; font-size: 300px; line-height: .9; margin: 20px 0; }
+.w-name { font-family: var(--display) !important; font-weight: 400; text-transform: uppercase; font-size: 300px; line-height: .9; margin: 20px 0; padding-top: .14em; }
 .w-star { width: 120px; color: var(--butter); margin-top: 20px; }
 .w-award { background: var(--cream); color: var(--burgundy); padding: 40px 50px; border: 5px solid var(--burgundy); display: flex; flex-direction: column; gap: 6px; transform: rotate(2deg); }
 .w-award b { font-family: var(--display); font-weight: 400; font-size: 120px; text-transform: uppercase; line-height: 1; }
