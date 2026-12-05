@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The 2027 Time Capsule · Cebolla Frita</title>
+  <link rel="icon" href="assets/onion.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/player.css">
+</head>
+<body class="player">
+  <div class="phone"><main class="ph-main" id="app"></main></div>
+  <script src="config.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script type="module">
+    import { makeClient, configured, rpc, $, esc, ICONS, STAR4, toast } from "./js/core.js";
+    import { normalizeCode, lookupHash, openCapsule } from "./js/capsule-crypto.js";
+    const app = $("#app");
+    const UNLOCK = new Date("2027-12-01T00:00:00+01:00");
+    const fmtDate = (d) => new Date(d).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+
+    function home(msg = "") {
+      app.innerHTML = `
+        <div class="cover"><span class="cover-onion">${ICONS.onion}</span><div class="display cover-brand">Cebolla Frita</div>
+          <h1 class="display cover-title">The 2027<br>Time Capsule</h1><span class="tape cover-year">Hasta diciembre de 2027</span>
+          <span class="star4 s1">${STAR4}</span></div><div class="checker cream"></div>
+        <div class="pad">
+          <p class="lead">Escribe tu código de recuperación (empieza por <b>CF-</b>). También puedes abrir la copia cifrada que descargaste.</p>
+          ${msg ? `<p class="fine" style="color:var(--burgundy);font-weight:600">${esc(msg)}</p>` : ""}
+          <form id="f" class="stack">
+            <input class="input code-input" name="code" placeholder="CF-XXXX-XXXX-XXXX-XXXX" autocomplete="off" required>
+            <label class="fine">Copia cifrada (opcional): <input type="file" name="file" accept=".json,application/json"></label>
+            <button class="btn block">Abrir mi cápsula</button>
+          </form>
+          <p class="fine">Se puede abrir a partir del ${fmtDate(UNLOCK)}. Todo se descifra aquí, en tu dispositivo.</p>
+        </div>`;
+      $("#f").onsubmit = submit;
+    }
+
+    async function submit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const code = normalizeCode(fd.get("code"));
+      if (!code) return toast("Ese código no tiene el formato correcto", "error");
+      const btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Abriendo…";
+      try {
+        let sealed;
+        const file = fd.get("file");
+        if (file && file.size) {
+          sealed = JSON.parse(await file.text());
+          if (Date.now() < UNLOCK.getTime() && !confirm("Todavía no es diciembre de 2027. ¿Seguro que quieres abrirla ya?")) return home();
+        } else {
+          if (!configured) throw new Error("Sin conexión con el servidor: usa la copia cifrada.");
+          const client = makeClient("cf-capsule-auth");
+          const { data: { session } } = await client.auth.getSession();
+          if (!session) { const { error } = await client.auth.signInAnonymously(); if (error) throw error; }
+          const r = await rpc(client, "open_capsule", { p_lookup: await lookupHash(code) });
+          if (r.locked) return home(`Paciencia, ${r.name}: tu cápsula se abre el ${fmtDate(r.unlock_at)}.`);
+          sealed = r;
+        }
+        show(await openCapsule(code, sealed));
+      } catch (err) {
+        home(err.name === "OperationError" ? "El código no corresponde a esta cápsula." : (err.message || String(err)));
+      }
+    }
+
+    function show(c) {
+      app.innerHTML = `<div class="pad center capsule-done"><div class="envelope">${ICONS.envelope}</div>
+        <span class="eyebrow">Escrita el ${fmtDate(c.created_at)}</span>
+        <h1 class="h-xl">Hola, ${esc(c.name)}</h1></div>
+        <div class="pad">${c.answers.map((a) => `<div class="cap-q" style="margin-bottom:22px"><span class="legend">${esc(a.q)}</span>
+          ${a.per_friend ? (Object.keys(a.per_friend).length ? Object.entries(a.per_friend).map(([n, t]) => `<p><b style="color:var(--burgundy)">${esc(n)}:</b> ${esc(t)}</p>`).join("") : `<p class="fine">(Sin respuesta)</p>`)
+            : a.a ? `<p style="white-space:pre-wrap">${esc(a.a)}</p>` : `<p class="fine">(Sin respuesta)</p>`}</div>`).join("")}
+        <p class="center" style="font-family:var(--serif);font-style:italic;color:var(--burgundy);font-size:1.3rem">Por otro año de Cebolla Frita.</p></div>`;
+    }
+    home();
+  </script>
+</body>
+</html>
