@@ -75,6 +75,7 @@ body.idle .fs-btn { opacity: 0; }
 .s-intro > .shard { position: absolute; z-index: 0; }
 .s-intro > .s-intro-ico { position: absolute; z-index: 0; opacity: .95; }
 .s-intro > .star4 { position: absolute; }
+.s-intro > .star4.st-a { left: 1500px; top: 120px; }
 
 /* Progreso de votación */
 .s-progress { display: grid; grid-template-columns: 1.2fr .8fr; gap: 100px; align-items: center; height: 100%; }
@@ -160,7 +161,8 @@ body.idle .fs-btn { opacity: 0; }
 .s-drum { font-size: 58px; font-style: italic; margin-top: 60px; color: var(--butter); animation: rise 1s 1.2s var(--ease) both; }
 .s-goes { font-size: 34px; letter-spacing: .3em; text-transform: uppercase; font-weight: 700; animation: rise .8s var(--ease) both; }
 .s-winner { font-size: 300px; line-height: .9; margin: 30px 0 26px; color: var(--cream); animation: winner 1.3s .6s var(--ease) both; text-shadow: 0 8px 0 rgba(0,0,0,.18); }
-.s-winner.two { font-size: 170px; } .s-winner.many { font-size: 120px; }
+.s-winner { padding-top: .12em; }
+.s-winner.two { font-size: 170px; } .s-winner.many { font-size: 116px; line-height: 1.05; max-width: 1500px; }
 @keyframes winner { 0% { opacity: 0; transform: scale(.6) rotate(-4deg); letter-spacing: .3em; } 70% { opacity: 1; transform: scale(1.04); } 100% { transform: none; letter-spacing: 0; } }
 .ribbon { background: var(--butter); color: var(--burgundy); font-size: 60px; padding: 10px 60px 12px; clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%); animation: rise .8s 1.3s var(--ease) both; }
 .s-trophy { display: none; }
