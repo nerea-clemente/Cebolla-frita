@@ -8,7 +8,7 @@ export const PEOPLE = [
 
 export const ROUNDS = {
   awards:   { num: "01", title: "The 2026 Awards", icon: "trophy", tagline: "8 categorías. 7 nominadas. Voto secreto.", desc: "Ocho premios, voto anónimo. Sí, puedes votarte a ti misma." },
-  forecast: { num: "02", title: "The 2027 Forecast", icon: "binoculars", tagline: "10 predicciones para el año que viene.", desc: "Diez predicciones para 2027. Las guardamos para comprobarlas en diciembre." },
+  forecast: { num: "02", title: "The Forecast", icon: "binoculars", tagline: "10 predicciones para el año que viene.", desc: "Diez predicciones para 2027. Las guardamos para comprobarlas en diciembre." },
   quiz:     { num: "03", title: "The WhatsApp Archives", icon: "chat", tagline: "10 preguntas. 1 punto cada una. Cero piedad.", desc: "Tres años de chat. ¿Cuánto os acordáis de verdad?" },
   wrapped:  { num: "04", title: "Friendship Wrapped 2026", icon: "bars", tagline: "Vuestro año, en datos.", desc: "Lo que dicen los números del grupo. Sin móviles: mirad la pantalla." },
   capsule:  { num: "05", title: "The 2027 Time Capsule", icon: "lock", tagline: "Hasta diciembre de 2027.", desc: "Un momento tranquilo. Escribe para tu yo del año que viene." },

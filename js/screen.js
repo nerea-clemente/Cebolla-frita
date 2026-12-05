@@ -261,7 +261,7 @@ const SCREENS = {
     const max = Math.max(...entries.map((e) => e[1]), 1);
     return frame("blue", `
       <div class="s-forecast">
-        <div class="left"><span class="s-round">The 2027 Forecast · ${String(sc.idx + 1).padStart(2, "0")}</span>
+        <div class="left"><span class="s-round">The Forecast · ${String(sc.idx + 1).padStart(2, "0")}</span>
           <h1 class="s-h1 serif">${esc(sc.title)}</h1>
           <div class="s-fwin"><span class="s-eyebrow">${sc.winners?.length > 1 ? "Empate" : "La más votada"}</span><b class="serif">${sc.winners?.length ? esc(joinNames(sc.winners)) : "Sin votos"}</b></div></div>
         <ol class="s-bars">${entries.map(([n, v], i) => `<li style="--d:${i * .12}s"><span class="nm">${esc(n)}</span><span class="bar"><i style="--w:${(v / max) * 100}%"></i></span><b>${v}</b></li>`).join("")}</ol>
@@ -270,7 +270,7 @@ const SCREENS = {
   forecast_summary(sc) {
     const items = sc.items || [];
     return frame("blue", `
-      <div class="s-fsum"><span class="s-round">The 2027 Forecast</span><h1 class="s-h1 serif">Lo que dijimos que pasaría</h1>
+      <div class="s-fsum"><span class="s-round">The Forecast</span><h1 class="s-h1 serif">Lo que dijimos que pasaría</h1>
         <ol>${items.map((it, i) => `<li class="rise d${Math.min(i, 4)}"><span class="q">${esc(it.title)}</span><b class="serif">${it.winners?.length ? esc(joinNames(it.winners)) : "—"}</b></li>`).join("")}</ol>
         <p class="s-note">Guardado hasta diciembre de 2027.</p></div>`);
   },

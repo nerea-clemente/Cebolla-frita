@@ -581,7 +581,7 @@ SECTIONS.results = () => {
   </div>
   <p class="muted small">Las exportaciones contienen recuentos, nunca quién votó a quién, ni el contenido de las cápsulas.</p>
   <h2 class="h2">The 2026 Awards</h2>${block("awards")}
-  <h2 class="h2">The 2027 Forecast</h2>${block("forecast")}
+  <h2 class="h2">The Forecast</h2>${block("forecast")}
   <h2 class="h2">The WhatsApp Archives</h2>
   ${quizScores ? `<ol class="rank-mini">${quizScores.map((r) => `<li><span>${r.rank}</span><b>${esc(r.name)}</b><em>${r.score} pts</em><small>${r.answered} resp.</small></li>`).join("")}</ol>` : `<button class="btn small ghost" data-do="quizScores">Calcular ranking</button>`}`;
 };
@@ -612,7 +612,7 @@ Object.assign(DO, {
 // ---------- SECCIÓN: CONTENIDO ----------
 const CONTENT_KEYS = [
   ["awards", "Premios (The 2026 Awards)", "Lista de {id, title, description}. No se puede cambiar una vez hay votos."],
-  ["forecast", "Predicciones (The 2027 Forecast)", "Lista de {id, title}."],
+  ["forecast", "Predicciones (The Forecast)", "Lista de {id, title}."],
   ["wrapped", "Estadísticas (Friendship Wrapped)", "Objeto con totales, rankings, meses, emojis… Ver docs/CONTENIDO.md."],
   ["capsule", "Preguntas de la cápsula", "Lista de {id, q} (con \"per_friend\": true para la de las amigas)."],
   ["notes", "Notas para presentar", "Objeto {ronda: texto}."],
@@ -762,7 +762,7 @@ SECTIONS.settings = () => `
     <div class="actions"><button class="btn ghost small" data-do="copyTest">Copiar el contenido real a la prueba</button></div></div>
   <div class="card"><h2 class="h2">Reiniciar una ronda</h2>
     <p class="muted">Borra las respuestas de esa ronda en <b>${EV === "test" ? "el evento de PRUEBA" : "el EVENTO REAL"}</b>.</p>
-    <div class="actions" data-keep><select class="input sm" id="rr"><option value="awards">The 2026 Awards</option><option value="forecast">The 2027 Forecast</option><option value="quiz">The WhatsApp Archives</option></select>
+    <div class="actions" data-keep><select class="input sm" id="rr"><option value="awards">The 2026 Awards</option><option value="forecast">The Forecast</option><option value="quiz">The WhatsApp Archives</option></select>
       <button class="btn small ink" data-do="resetRound">Reiniciar ronda…</button></div></div>
   <div class="card danger"><h2 class="h2">Reinicio total</h2>
     <p class="muted">Borra votos, respuestas y sesiones, y devuelve el evento al principio. Las cápsulas se conservan salvo que lo marques.</p>

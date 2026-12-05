@@ -71,7 +71,7 @@ Arriba del panel tienes siempre «Bienvenida + QR», «Descanso» y **«Pausar t
 | Ronda | Qué hacer |
 |---|---|
 | **01 · The 2026 Awards** | «Presentar en pantalla» → «Abrir votación». En la tele sale el progreso (sin votos). Cuando acaben, «Cerrar votación». Los resultados quedan **ocultos** en el panel hasta que pulses «Ver resultados aquí» (así juegas sin spoilers). Guárdalos para la Grand Finale. |
-| **02 · The 2027 Forecast** | Igual que los Awards. Al cerrar, «Mostrar» enseña cada predicción con su reparto de votos. «Resumen en pantalla» las enseña todas. «Publicar en los móviles» deja que cada una las vea y las descargue. |
+| **02 · The Forecast** | Igual que los Awards. Al cerrar, «Mostrar» enseña cada predicción con su reparto de votos. «Resumen en pantalla» las enseña todas. «Publicar en los móviles» deja que cada una las vea y las descargue. |
 | **03 · The WhatsApp Archives** | Activa el temporizador si quieres (20–30 s). «Abrir pregunta 1» → ves cuántas han respondido → «Revelar respuesta» → «Siguiente pregunta». Puedes pausar o ampliar el tiempo (+10 s), bloquear respuestas o volver atrás. El ranking solo se calcula cuando pulsas «Calcular ranking», y solo sale en la tele cuando eliges «Ranking» o «Podio». |
 | **04 · Friendship Wrapped 2026** | Sin móviles. «Empezar Wrapped» y avanza con «Siguiente» o con las flechas ← → del teclado. |
 | **05 · The 2027 Time Capsule** | «Abrir la cápsula». Cada una escribe en privado; al guardar ve el sobre cerrándose y su **código de recuperación**. Recuérdales que hagan captura del código. Tú solo ves quién la ha guardado. |

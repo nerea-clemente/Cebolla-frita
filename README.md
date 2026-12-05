@@ -1,6 +1,6 @@
 # Cebolla Frita · The Annual Girls Forecast 2026/27
 
-Web multijugador en directo para la junta anual de siete amigas: The 2026 Awards, The 2027 Forecast, The WhatsApp Archives, Friendship Wrapped 2026, The 2027 Time Capsule y The Grand Finale.
+Web multijugador en directo para la junta anual de siete amigas: The 2026 Awards, The Forecast, The WhatsApp Archives, Friendship Wrapped 2026, The 2027 Time Capsule y The Grand Finale.
 
 **La web acompaña; la anfitriona dirige el show.** Nada avanza solo.
 
