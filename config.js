@@ -3,6 +3,6 @@
 // y las funciones del servidor (supabase/schema.sql). NUNCA pongas aquí la
 // "service_role key" ni contraseñas.
 window.CF_CONFIG = {
-  supabaseUrl: "",       // p. ej. "https://abcdefghijkl.supabase.co"
-  supabaseAnonKey: ""    // Project Settings → API → anon public
+  supabaseUrl: "https://vtnpnrgoyfekulearpzu.supabase.co",
+  supabaseAnonKey: "sb_publishable_BvixUayApPA9YkImPvF7og_aGtnJIJK"
 };
