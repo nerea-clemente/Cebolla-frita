@@ -17,7 +17,7 @@ Lista ordenada (es el orden en el que se juega). Solo se juegan las de `"status"
   "status": "verificada"         // o "pendiente"
 }
 ```
-Objetivo: 25 preguntas → 10 `who` (¿Quién dijo…?), 5 `history`, 5 `finish` (Termina la frase), 5 `context` (Adivina el contexto), mezcladas.
+El banco actual tiene 10 preguntas (1 punto cada una, máximo 10, sin bonus por velocidad). En el reveal se muestran `context` (cita original y autora) y `date`.
 
 **CSV** (separado por `;` o `,`): `id;tipo;pregunta;opcion_a;opcion_b;opcion_c;opcion_d;correcta;contexto;fecha;estado`
 - `tipo`: quien | historia | frase | contexto

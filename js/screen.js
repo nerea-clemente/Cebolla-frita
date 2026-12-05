@@ -126,6 +126,7 @@ function updateLive() {
   }
 }
 
+const longOpts = (qq) => qq.options.some((o) => String(o).length > 28);
 const SCREENS = {
   welcome() {
     return frame("curtain", `
@@ -184,8 +185,8 @@ const SCREENS = {
       <div class="s-quiz">
         <div class="s-qhead"><span class="s-round">Pregunta ${q.idx + 1} de ${q.total}</span><span class="s-qtype">${esc(quizTypeLabel(qq.type))}</span>
           <div class="s-timer" data-live="timer"><b></b><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/></svg></div></div>
-        <h1 class="s-qprompt serif">${esc(qq.prompt)}</h1>
-        <div class="s-opts n${qq.options.length}">${qq.options.map((o, i) => `<div class="s-opt rise d${i}"><span class="lt">${LETTERS[i]}</span><span>${esc(o)}</span></div>`).join("")}</div>
+        <h1 class="s-qprompt serif${qq.prompt.length > 90 ? " long" : ""}">${esc(qq.prompt)}</h1>
+        <div class="s-opts n${qq.options.length}${longOpts(qq) ? " long" : ""}">${qq.options.map((o, i) => `<div class="s-opt rise d${i}"><span class="lt">${LETTERS[i]}</span><span>${esc(o)}</span></div>`).join("")}</div>
         <p class="s-answered" data-live="answered"></p>
       </div>`);
   },
@@ -197,8 +198,8 @@ const SCREENS = {
     return frame("cream", `
       <div class="s-quiz reveal">
         <div class="s-qhead"><span class="s-round">Pregunta ${q.idx + 1} de ${q.total}</span><span class="s-qtype">${esc(quizTypeLabel(qq.type))}</span></div>
-        <h1 class="s-qprompt serif small">${esc(qq.prompt)}</h1>
-        <div class="s-opts n${qq.options.length}">${qq.options.map((o, i) => `
+        <h1 class="s-qprompt serif small${qq.prompt.length > 90 ? " long" : ""}">${esc(qq.prompt)}</h1>
+        <div class="s-opts n${qq.options.length}${longOpts(qq) ? " long" : ""}">${qq.options.map((o, i) => `
           <div class="s-opt ${i === rv.answer ? "correct" : "wrong"}"><span class="lt">${LETTERS[i]}</span><span>${esc(o)}</span>
             <span class="dist"><i style="--w:${(rv.distribution[i] / max) * 100}%"></i><b>${rv.distribution[i]}</b></span></div>`).join("")}</div>
         <div class="s-reveal-foot">

@@ -314,8 +314,8 @@ PANELS.quiz = () => {
   const s = S(), q = s.quiz || {}, m = ov.quiz_meta;
   const timerOn = localStorage.getItem("cf-timer-on") === "1", secs = localStorage.getItem("cf-timer-secs") || "25";
   let h = panelHead("quiz");
-  if (m.ready < 25 || m.total - m.ready > 0) {
-    h += `<div class="warn">${icon("star")}<div><b>Banco de preguntas incompleto.</b> Hay ${m.ready} preguntas verificadas (objetivo: 25)${m.total - m.ready ? ` y ${m.total - m.ready} pendientes, que no se juegan` : ""}.
+  if (!m.ready || m.total - m.ready > 0) {
+    h += `<div class="warn">${icon("star")}<div><b>Revisa el banco de preguntas.</b> Hay ${m.ready} preguntas verificadas${m.total - m.ready ? ` y ${m.total - m.ready} pendientes, que no se juegan` : ""}.
       Carga el banco verificado en <a href="#" data-sec-link="content">Contenido</a>. No se inventa ninguna pregunta.</div></div>`;
   }
   h += `<div class="actions">
@@ -623,7 +623,7 @@ SECTIONS.content = () => `
   <p class="muted">Todo se guarda en Supabase (privado), no en GitHub. Formato JSON; si algo no es válido no se guarda.</p>
   <div class="card">
     <div class="res-h"><h2 class="h2">The WhatsApp Archives · banco de preguntas</h2></div>
-    <p>${ov.quiz_meta.ready} verificadas · ${ov.quiz_meta.total - ov.quiz_meta.ready} pendientes · objetivo 25.
+    <p>${ov.quiz_meta.ready} verificadas · ${ov.quiz_meta.total - ov.quiz_meta.ready} pendientes · máximo ${ov.quiz_meta.ready} ${ov.quiz_meta.ready === 1 ? "punto" : "puntos"}.
       ${ov.quiz_meta.total ? `<span class="typecount">${["who", "history", "finish", "context"].map((t) => `${quizTypeLabel(t)}: ${ov.quiz_meta.list.filter((q) => q.type === t && q.status === "verificada").length}`).join(" · ")}</span>` : ""}</p>
     ${ov.quiz_meta.list.length ? `<div class="qchips">${ov.quiz_meta.list.map((q, i) => `<span class="mini ${q.status === "verificada" ? "y" : "p"}" title="${esc(q.status)}">${i + 1}</span>`).join("")}</div>` : ""}
     <div class="actions">

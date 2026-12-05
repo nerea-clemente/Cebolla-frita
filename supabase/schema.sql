@@ -335,7 +335,7 @@ begin
     "lobby":"Da la bienvenida. Pide que todas abran el enlace (o escaneen el QR) y elijan su nombre. Comprueba en «Participantes» quién está dentro.",
     "awards":"8 categorías, voto anónimo. Se puede votar a una misma, repetir nombre y abstenerse. Abre la votación, deja que voten a su ritmo y cierra cuando estén todas. Los resultados pueden esperar a la Grand Finale.",
     "forecast":"10 predicciones para 2027. Mismo sistema que los Awards. Al cerrar puedes enseñar cada predicción con su reparto de votos.",
-    "quiz":"25 preguntas, 1 punto por acierto, sin bonus por velocidad. Lee cada pregunta en voz alta, activa el temporizador si quieres y pulsa «Revelar respuesta» cuando hayan contestado.",
+    "quiz":"10 preguntas, 1 punto por acierto, sin bonus por velocidad. Lee cada pregunta en voz alta, activa el temporizador si quieres y pulsa «Revelar respuesta» cuando hayan contestado.",
     "wrapped":"Sin móviles. Ve pasando las diapositivas con calma: cada dato tiene su momento. Datos del grupo principal, 1 de enero – 5 de diciembre de 2026.",
     "capsule":"Momento tranquilo. Cada una escribe en privado; se cifra en su móvil y nadie puede leerla hasta diciembre de 2027. Recuérdales guardar su código de recuperación.",
     "finale":"Primero el ranking del quiz y el podio, después los 8 premios uno a uno (el Lifetime Achievement el último), las predicciones y el cierre."
